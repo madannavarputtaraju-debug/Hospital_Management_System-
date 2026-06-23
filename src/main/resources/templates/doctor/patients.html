@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Patients - CarePoint</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-plus-square fa-lg" style="color: var(--primary);"></i>
+            <h2>CarePoint</h2>
+        </div>
+        <nav>
+            <a th:href="@{/doctor/dashboard}"><i class="fas fa-calendar-day"></i> Appointments</a>
+            <a th:href="@{/doctor/patients}" class="active"><i class="fas fa-users"></i> My Patients</a>
+            <a th:href="@{/doctor/schedule}"><i class="fas fa-clock"></i> My Schedule</a>
+            <a th:href="@{/doctor/settings}"><i class="fas fa-cog"></i> Settings</a>
+            <a th:href="@{/logout}" style="margin-top: auto; color: var(--text-muted);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header animate-fade">
+            <div>
+                <h1>My Patients</h1>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Review medical records of patients you've treated.</p>
+            </div>
+        </div>
+
+        <div class="table-container animate-fade">
+            <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color);">
+                <h3 style="font-size: 1.1rem; font-weight: 600;">Treatment History</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Gender</th>
+                        <th>Blood Group</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${patients}">
+                        <td><span style="font-weight: 600; color: var(--primary);" th:text="${'PAT-' + p.id}"></span></td>
+                        <td><span style="font-weight: 500;" th:text="${p.fullName}"></span></td>
+                        <td th:text="${p.gender}"></td>
+                        <td th:text="${p.bloodGroup}"></td>
+                        <td>
+                            <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.8rem;"><i class="fas fa-file-medical"></i> View Profile</button>
+                        </td>
+                    </tr>
+                    <tr th:if="${patients.isEmpty()}">
+                        <td colspan="5" style="text-align: center; padding: 3rem; color: var(--text-muted);">No patient records found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

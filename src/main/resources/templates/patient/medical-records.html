@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Medical Records - CarePoint</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-plus-square fa-lg" style="color: var(--primary);"></i>
+            <h2>CarePoint</h2>
+        </div>
+        <nav>
+            <a th:href="@{/patient/dashboard}"><i class="fas fa-home"></i> Dashboard</a>
+            <a th:href="@{/patient/medical-records}" class="active"><i class="fas fa-file-medical"></i> Medical Records</a>
+            <a th:href="@{/patient/prescriptions}"><i class="fas fa-prescription"></i> Prescriptions</a>
+            <a th:href="@{/patient/profile}"><i class="fas fa-user-circle"></i> Profile Settings</a>
+            <a th:href="@{/logout}" style="margin-top: auto; color: var(--text-muted);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header animate-fade">
+            <div>
+                <h1>My Medical Records</h1>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Overview of your personal health metrics and history.</p>
+            </div>
+        </div>
+
+        <div class="stats-grid animate-fade">
+            <div class="stat-card">
+                <div class="label">Blood Group</div>
+                <div class="value" th:text="${patient.bloodGroup != null ? patient.bloodGroup : 'N/A'}">O+</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Gender</div>
+                <div class="value" th:text="${patient.gender != null ? patient.gender : 'N/A'}">Male</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Date of Birth</div>
+                <div class="value" th:text="${patient.dob != null ? patient.dob : 'N/A'}">15 May 1990</div>
+            </div>
+        </div>
+
+        <div class="glass-panel animate-fade" style="margin-top: 2rem;">
+            <h3 style="margin-bottom: 1.5rem; color: var(--primary);"><i class="fas fa-notes-medical"></i> Medical History Summary</h3>
+            <div style="background: #f8fafc; padding: 2rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                <p style="color: var(--text-muted); line-height: 1.6;" th:text="${patient.medicalHistory != null ? patient.medicalHistory : 'No medical history recorded yet. Please consult a doctor for a detailed checkup.'}">
+                    History details...
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

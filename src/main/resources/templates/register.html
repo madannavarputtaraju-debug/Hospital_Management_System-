@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register - CarePoint</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-wrapper">
+    <div class="auth-card animate-fade" style="width: 500px;">
+        <div style="margin-bottom: 2.5rem;">
+            <i class="fas fa-plus-square fa-3x" style="color: var(--primary); margin-bottom: 1rem;"></i>
+            <h1 style="color: var(--text-main); font-size: 2.2rem; font-weight: 700;">Join CarePoint</h1>
+            <p style="color: var(--text-muted); font-weight: 500;">Create your personal patient portal account.</p>
+        </div>
+        
+        <form th:action="@{/register}" th:object="${user}" method="post">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; text-align: left;">
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Full Name</label>
+                    <input type="text" th:field="*{fullName}" placeholder="John Doe" required 
+                           style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe; outline: none;">
+                </div>
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Username</label>
+                    <input type="text" th:field="*{username}" placeholder="johndoe" required 
+                           style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe; outline: none;">
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Email Address</label>
+                    <input type="email" th:field="*{email}" placeholder="john@example.com" required 
+                           style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe; outline: none;">
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Password</label>
+                    <input type="password" th:field="*{password}" placeholder="••••••••" required 
+                           style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe; outline: none;">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1rem; margin-top: 2rem; font-size: 1rem;">
+                Create Account <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+            </button>
+        </form>
+        
+        <p style="margin-top: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+            Already have an account? <a th:href="@{/login}" style="color: var(--primary); text-decoration: none; font-weight: 700;">Sign In</a>
+        </p>
+    </div>
+</body>
+</html>

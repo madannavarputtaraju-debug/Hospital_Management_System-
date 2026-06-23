@@ -1,0 +1,11 @@
+target/
+*.class
+*.log
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+*log*.txt
+server_output.txt

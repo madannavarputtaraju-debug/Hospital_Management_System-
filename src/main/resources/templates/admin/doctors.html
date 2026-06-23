@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Doctors - CarePoint HMS</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-hospital-user fa-2x" style="color: var(--primary);"></i>
+            <h2>CarePoint</h2>
+        </div>
+        <nav>
+            <a th:href="@{/admin/dashboard}"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a th:href="@{/admin/doctors}" class="active"><i class="fas fa-user-md"></i> Doctors</a>
+            <a th:href="@{/admin/receptionists}"><i class="fas fa-concierge-bell"></i> Receptionists</a>
+            <a th:href="@{/admin/patients}"><i class="fas fa-user-injured"></i> Patients</a>
+            <a th:href="@{/admin/appointments}"><i class="fas fa-calendar-check"></i> Appointments</a>
+            <a th:href="@{/admin/departments}"><i class="fas fa-building"></i> Departments</a>
+            <a th:href="@{/admin/analytics}"><i class="fas fa-chart-pie"></i> Analytics</a>
+            <a th:href="@{/logout}" style="margin-top: auto; color: #ff4d4d;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header animate-up">
+            <div>
+                <h1>Doctor Management</h1>
+                <p style="color: var(--text-muted);">View, add, or edit medical professionals</p>
+            </div>
+            <a th:href="@{/admin/doctors/add}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add New Doctor
+            </a>
+        </div>
+
+        <div th:if="${param.success}" style="background: #e7f9f3; color: #00b894; padding: 1rem; border-radius: 12px; margin-bottom: 2rem;">
+            Doctor information saved successfully!
+        </div>
+
+        <div class="table-container animate-up">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User ID</th>
+                        <th>Specialization</th>
+                        <th>Experience</th>
+                        <th>Consultation Fee</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="doc : ${doctors}">
+                        <td><span style="font-weight: 600; color: var(--primary);">#<span th:text="${doc.id}"></span></span></td>
+                        <td th:text="${'UID-' + doc.userId}">2</td>
+                        <td th:text="${doc.specialization}">Cardiology</td>
+                        <td th:text="${doc.experience + ' Years'}">10 Years</td>
+                        <td th:text="${'₹' + doc.consultationFee}">₹500</td>
+                        <td>
+                            <span style="background: #e7f9f3; color: #00b894; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem;" th:text="${doc.availabilityStatus}">Available</span>
+                        </td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <a th:href="@{/admin/doctors/edit/{id}(id=${doc.id})}" class="btn btn-secondary" style="padding: 5px 10px;"><i class="fas fa-edit"></i></a>
+                                <a th:href="@{/admin/doctors/delete/{id}(id=${doc.id})}" class="btn" style="background: #fff0f0; color: #ff4d4d; padding: 5px 10px;" onclick="return confirm('Are you sure?')"><i class="fas fa-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

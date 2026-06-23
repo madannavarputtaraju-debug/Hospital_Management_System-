@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Issue Prescription - CarePoint</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-wrapper">
+    <div class="auth-card animate-fade" style="width: 700px; text-align: left;">
+        <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <h1 style="color: var(--text-main); font-size: 2rem; font-weight: 700;">Issue Prescription</h1>
+                <p style="color: var(--text-muted); font-weight: 500;">Case Reference: <span style="color: var(--primary); font-weight: 700;" th:text="${'APPT-#' + appointmentId}">#0</span></p>
+            </div>
+            <a th:href="@{/doctor/dashboard}" class="btn btn-secondary" style="padding: 0.5rem 1rem;"><i class="fas fa-times"></i></a>
+        </div>
+        
+        <form th:action="@{/doctor/prescription/save}" th:object="${prescription}" method="post">
+            <input type="hidden" name="appointmentId" th:value="${appointmentId}">
+            
+            <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
+                <div class="form-group" th:if="${medicalHistory != null and !medicalHistory.isEmpty()}">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Past Medical History</label>
+                    <div style="padding: 1rem; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 0.9rem; color: #475569; white-space: pre-wrap;" th:text="${medicalHistory}"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Diagnosis</label>
+                    <textarea th:field="*{diagnosis}" required placeholder="Explain the findings and diagnosis..." 
+                              style="width: 100%; height: 100px; padding: 1rem; border-radius: 12px; border: 1px solid var(--border-color); background: #fcfdfe; outline: none; font-size: 0.95rem;"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Medication List</label>
+                    <textarea th:field="*{medicines}" required placeholder="Format: Medicine Name - Dosage - Frequency (e.g., Paracetamol - 500mg - Twice daily)" 
+                              style="width: 100%; height: 120px; padding: 1rem; border-radius: 12px; border: 1px solid var(--border-color); background: #fcfdfe; outline: none; font-size: 0.95rem;"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Doctor's Advice / Instructions</label>
+                    <textarea th:field="*{instructions}" placeholder="Additional notes for the patient..." 
+                              style="width: 100%; height: 80px; padding: 1rem; border-radius: 12px; border: 1px solid var(--border-color); background: #fcfdfe; outline: none; font-size: 0.95rem;"></textarea>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2.5rem; display: flex; gap: 1rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 2; justify-content: center; padding: 1rem; font-size: 1rem;">
+                    Sign & Save Prescription <i class="fas fa-file-contract" style="margin-left: 0.5rem;"></i>
+                </button>
+                <a th:href="@{/doctor/dashboard}" class="btn btn-secondary" style="flex: 1; justify-content: center; padding: 1rem;">
+                    Discard
+                </a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Profile - CarePoint</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-plus-square fa-lg" style="color: var(--primary);"></i>
+            <h2>CarePoint</h2>
+        </div>
+        <nav>
+            <a th:href="@{/patient/dashboard}"><i class="fas fa-home"></i> Dashboard</a>
+            <a th:href="@{/patient/medical-records}"><i class="fas fa-file-medical"></i> Medical Records</a>
+            <a th:href="@{/patient/prescriptions}"><i class="fas fa-prescription"></i> Prescriptions</a>
+            <a th:href="@{/patient/profile}" class="active"><i class="fas fa-user-circle"></i> Profile Settings</a>
+            <a th:href="@{/logout}" style="margin-top: auto; color: var(--text-muted);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header animate-fade">
+            <div>
+                <h1>Profile Settings</h1>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Keep your personal and medical information up to date.</p>
+            </div>
+            <a th:href="@{/patient/dashboard}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Dashboard</a>
+        </div>
+
+        <div class="table-container animate-fade" style="max-width: 900px; margin: 0 auto; padding: 2rem;">
+            <form th:action="@{/patient/profile/update}" method="post">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div style="grid-column: span 2; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                        <h3 style="color: var(--primary); font-size: 1.1rem;">Personal Information</h3>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Full Name</label>
+                        <input type="text" name="fullName" th:value="${user.fullName}" required style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe;">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Email Address</label>
+                        <input type="email" name="email" th:value="${user.email}" required style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe;">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Phone Number</label>
+                        <input type="text" name="phone" th:value="${user.phone}" style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe;">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Date of Birth</label>
+                        <input type="date" name="dob" th:value="${patient.dob}" style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe;">
+                    </div>
+
+                    <div style="grid-column: span 2; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem; margin-top: 1rem;">
+                        <h3 style="color: var(--primary); font-size: 1.1rem;">Medical Details</h3>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Gender</label>
+                        <select name="gender" style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: white;">
+                            <option value="Male" th:selected="${patient.gender == 'Male'}">Male</option>
+                            <option value="Female" th:selected="${patient.gender == 'Female'}">Female</option>
+                            <option value="Other" th:selected="${patient.gender == 'Other'}">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Blood Group</label>
+                        <input type="text" name="bloodGroup" th:value="${patient.bloodGroup}" style="width: 100%; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe;">
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Medical History</label>
+                        <textarea name="medicalHistory" th:text="${patient.medicalHistory}" placeholder="Summarize your past medical conditions, surgeries, or allergies..." style="width: 100%; height: 100px; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe;"></textarea>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;">Home Address</label>
+                        <textarea name="address" th:text="${patient.address}" style="width: 100%; height: 80px; padding: 0.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe;"></textarea>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2.5rem; display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center; padding: 1rem;">Save Changes <i class="fas fa-save"></i></button>
+                    <button type="reset" class="btn btn-secondary" style="flex: 1; justify-content: center; padding: 1rem;">Discard</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

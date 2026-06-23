@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Appointments - CarePoint</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-plus-square fa-lg" style="color: var(--primary);"></i>
+            <h2>CarePoint</h2>
+        </div>
+        <nav>
+            <a th:href="@{/receptionist/dashboard}"><i class="fas fa-desktop"></i> Dashboard</a>
+            <a th:href="@{/receptionist/appointments}" class="active"><i class="fas fa-calendar-check"></i> Bookings</a>
+            <a th:href="@{/receptionist/patients}"><i class="fas fa-user-injured"></i> Patients</a>
+            <a th:href="@{/receptionist/billing}"><i class="fas fa-file-invoice-dollar"></i> Billing</a>
+            <a th:href="@{/logout}" style="margin-top: auto; color: var(--text-muted);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header animate-fade">
+            <div>
+                <h1>Appointments & Bookings</h1>
+                <p style="color: var(--text-muted);">View and manage all hospital visits</p>
+            </div>
+        </div>
+
+        <div class="table-container animate-fade">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="appt : ${appointments}">
+                        <td><span style="color: var(--text-muted); font-weight: 500;">#<span th:text="${appt.id}"></span></span></td>
+                        <td><span style="font-weight: 500;" th:text="${appt.patientName}"></span></td>
+                        <td><span style="font-weight: 500;" th:text="${appt.doctorName}"></span></td>
+                        <td th:text="${appt.appointmentDate}"></td>
+                        <td th:text="${appt.appointmentTime}"></td>
+                        <td>
+                            <span class="badge" th:classappend="${appt.status.name() == 'APPROVED' ? 'badge-success' : (appt.status.name() == 'PENDING' ? 'badge-warning' : (appt.status.name() == 'COMPLETED' ? 'badge-primary' : 'badge-danger'))}" th:text="${appt.status}"></span>
+                        </td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <form th:if="${appt.status.name() == 'PENDING'}" th:action="@{/receptionist/update-status}" method="post">
+                                    <input type="hidden" name="id" th:value="${appt.id}">
+                                    <input type="hidden" name="status" value="APPROVED">
+                                    <button type="submit" class="btn btn-success" style="padding: 4px 8px; font-size: 0.75rem;">Approve</button>
+                                </form>
+                                <form th:if="${appt.status.name() != 'CANCELLED' && appt.status.name() != 'COMPLETED'}" th:action="@{/receptionist/update-status}" method="post">
+                                    <input type="hidden" name="id" th:value="${appt.id}">
+                                    <input type="hidden" name="status" value="CANCELLED">
+                                    <button type="submit" class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.75rem; color: #991b1b;">Cancel</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

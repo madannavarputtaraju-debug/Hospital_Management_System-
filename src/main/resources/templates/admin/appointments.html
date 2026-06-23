@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Appointments - CarePoint HMS</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-hospital-user fa-2x" style="color: var(--primary);"></i>
+            <h2>CarePoint</h2>
+        </div>
+        <nav>
+            <a th:href="@{/admin/dashboard}"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a th:href="@{/admin/doctors}"><i class="fas fa-user-md"></i> Doctors</a>
+            <a th:href="@{/admin/receptionists}"><i class="fas fa-concierge-bell"></i> Receptionists</a>
+            <a th:href="@{/admin/patients}"><i class="fas fa-user-injured"></i> Patients</a>
+            <a th:href="@{/admin/appointments}" class="active"><i class="fas fa-calendar-check"></i> Appointments</a>
+            <a th:href="@{/admin/departments}"><i class="fas fa-building"></i> Departments</a>
+            <a th:href="@{/admin/analytics}"><i class="fas fa-chart-pie"></i> Analytics</a>
+            <a th:href="@{/logout}" style="margin-top: auto; color: #ff4d4d;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header animate-up">
+            <div>
+                <h1>Appointment Management</h1>
+                <p style="color: var(--text-muted);">Approve, cancel, or track hospital visits</p>
+            </div>
+        </div>
+
+        <div th:if="${param.success}" style="background: #e7f9f3; color: #00b894; padding: 1rem; border-radius: 12px; margin-bottom: 2rem;">
+            Appointment status updated successfully!
+        </div>
+
+        <div class="table-container animate-up">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="appt : ${appointments}">
+                        <td><span style="font-weight: 600; color: var(--primary);">#<span th:text="${appt.id}"></span></span></td>
+                        <td><span style="font-weight: 500;" th:text="${appt.patientName}"></span></td>
+                        <td><span style="font-weight: 500;" th:text="${appt.doctorName}"></span></td>
+                        <td th:text="${appt.appointmentDate}">2026-05-10</td>
+                        <td th:text="${appt.appointmentTime}">10:30</td>
+                        <td>
+                            <span style="padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;" 
+                                  th:styleappend="${appt.status.name() == 'APPROVED' ? 'background: #e7f9f3; color: #00b894;' : (appt.status.name() == 'PENDING' ? 'background: #fff8e6; color: #ffab00;' : 'background: #fff0f0; color: #ff4d4d;')}"
+                                  th:text="${appt.status}">
+                            </span>
+                        </td>
+                        <td>
+                            <form th:action="@{/admin/appointments/update-status}" method="post" style="display: flex; gap: 0.5rem;">
+                                <input type="hidden" name="id" th:value="${appt.id}">
+                                <select name="status" style="padding: 5px; border-radius: 8px; border: 1px solid #ddd; background: white;">
+                                    <option value="PENDING" th:selected="${appt.status.name() == 'PENDING'}">Pending</option>
+                                    <option value="APPROVED" th:selected="${appt.status.name() == 'APPROVED'}">Approve</option>
+                                    <option value="CANCELLED" th:selected="${appt.status.name() == 'CANCELLED'}">Cancel</option>
+                                    <option value="COMPLETED" th:selected="${appt.status.name() == 'COMPLETED'}">Complete</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary" style="padding: 5px 12px;"><i class="fas fa-check"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

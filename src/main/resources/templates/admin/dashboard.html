@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard - CarePoint</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-plus-square fa-lg" style="color: var(--primary);"></i>
+            <h2>CarePoint</h2>
+        </div>
+        <nav>
+            <a th:href="@{/admin/dashboard}" class="active"><i class="fas fa-home"></i> Overview</a>
+            <a th:href="@{/admin/doctors}"><i class="fas fa-user-md"></i> Doctors</a>
+            <a th:href="@{/admin/receptionists}"><i class="fas fa-concierge-bell"></i> Receptionists</a>
+            <a th:href="@{/admin/patients}"><i class="fas fa-user-injured"></i> Patients</a>
+            <a th:href="@{/admin/appointments}"><i class="fas fa-calendar-alt"></i> Appointments</a>
+            <a th:href="@{/admin/departments}"><i class="fas fa-building"></i> Departments</a>
+            <a th:href="@{/admin/analytics}"><i class="fas fa-chart-line"></i> Analytics</a>
+            <a th:href="@{/logout}" style="margin-top: auto; color: var(--text-muted);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header animate-fade">
+            <div>
+                <h1>Hospital Overview</h1>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Monitor your medical facility's key performance indicators.</p>
+            </div>
+            <div style="display: flex; gap: 0.75rem;">
+                <a th:href="@{/admin/export-appointments}" class="btn btn-secondary"><i class="fas fa-download"></i> Report</a>
+                <a th:href="@{/admin/doctors/add}" class="btn btn-primary"><i class="fas fa-plus"></i> New Doctor</a>
+            </div>
+        </div>
+
+        <div class="stats-grid animate-fade">
+            <div class="stat-card">
+                <div class="label">Doctors</div>
+                <div class="value" th:text="${doctorCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Total Patients</div>
+                <div class="value" th:text="${patientCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Active Appointments</div>
+                <div class="value" th:text="${appointments.size()}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Staff Members</div>
+                <div class="value" th:text="${receptionistCount}">0</div>
+            </div>
+        </div>
+
+        <div class="table-container animate-fade">
+            <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="font-size: 1.1rem; font-weight: 600;">Recent Appointments</h3>
+                <a th:href="@{/admin/appointments}" style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-decoration: none;">See all</a>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="appt : ${appointments}">
+                        <td><span style="color: var(--text-muted); font-weight: 500;">#<span th:text="${appt.id}"></span></span></td>
+                        <td><span style="font-weight: 500;" th:text="${appt.patientName}"></span></td>
+                        <td><span style="font-weight: 500;" th:text="${appt.doctorName}"></span></td>
+                        <td th:text="${appt.appointmentDate + ' ' + appt.appointmentTime}"></td>
+                        <td>
+                            <span class="badge" th:classappend="${appt.status.name() == 'APPROVED' ? 'badge-success' : (appt.status.name() == 'PENDING' ? 'badge-warning' : 'badge-danger')}" th:text="${appt.status}"></span>
+                        </td>
+                        <td>
+                            <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.75rem;">View</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

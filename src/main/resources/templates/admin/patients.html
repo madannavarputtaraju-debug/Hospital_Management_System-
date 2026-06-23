@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Patients - CarePoint HMS</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-hospital-user fa-2x" style="color: var(--primary);"></i>
+            <h2>CarePoint</h2>
+        </div>
+        <nav>
+            <a th:href="@{/admin/dashboard}"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a th:href="@{/admin/doctors}"><i class="fas fa-user-md"></i> Doctors</a>
+            <a th:href="@{/admin/receptionists}"><i class="fas fa-concierge-bell"></i> Receptionists</a>
+            <a th:href="@{/admin/patients}" class="active"><i class="fas fa-user-injured"></i> Patients</a>
+            <a th:href="@{/admin/appointments}"><i class="fas fa-calendar-check"></i> Appointments</a>
+            <a th:href="@{/admin/departments}"><i class="fas fa-building"></i> Departments</a>
+            <a th:href="@{/admin/analytics}"><i class="fas fa-chart-pie"></i> Analytics</a>
+            <a th:href="@{/logout}" style="margin-top: auto; color: #ff4d4d;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header animate-up">
+            <div>
+                <h1>Patient Management</h1>
+                <p style="color: var(--text-muted);">Manage patient records and medical history</p>
+            </div>
+        </div>
+
+        <div th:if="${param.deleted}" style="background: #fff0f0; color: #ff4d4d; padding: 1rem; border-radius: 12px; margin-bottom: 2rem;">
+            Patient record removed successfully!
+        </div>
+
+        <div class="table-container animate-up">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>User ID</th>
+                        <th>DOB</th>
+                        <th>Gender</th>
+                        <th>Blood Group</th>
+                        <th>Address</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${patients}">
+                        <td><span style="font-weight: 600; color: var(--primary);">#<span th:text="${p.id}"></span></span></td>
+                        <td><span style="font-weight: 500;" th:text="${p.fullName}"></span></td>
+                        <td th:text="${'UID-' + p.userId}">5</td>
+                        <td th:text="${p.dob}">1990-05-15</td>
+                        <td th:text="${p.gender}">Male</td>
+                        <td th:text="${p.bloodGroup}">O+</td>
+                        <td th:text="${p.address}">Springfield</td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-secondary" style="padding: 5px 10px;"><i class="fas fa-eye"></i></button>
+                                <a th:href="@{/admin/patients/delete/{id}(id=${p.id})}" class="btn" style="background: #fff0f0; color: #ff4d4d; padding: 5px 10px;" onclick="return confirm('Are you sure?')"><i class="fas fa-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

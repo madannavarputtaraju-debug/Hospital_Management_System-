@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login - CarePoint</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-wrapper">
+    <div class="auth-card animate-fade">
+        <div style="margin-bottom: 2.5rem;">
+            <i class="fas fa-plus-square fa-3x" style="color: var(--primary); margin-bottom: 1rem;"></i>
+            <h1 style="color: var(--text-main); font-size: 2.2rem; font-weight: 700;">CarePoint</h1>
+            <p style="color: var(--text-muted); font-weight: 500;">Access the Hospital Management Portal</p>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 2rem; background: #f1f5f9; padding: 0.4rem; border-radius: 12px;">
+            <div style="flex: 1; padding: 0.6rem; border-radius: 8px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.05); text-align: center; font-weight: 600; font-size: 0.85rem; color: var(--primary);">
+                <i class="fas fa-user-shield"></i> Secure Login
+            </div>
+        </div>
+
+        <div th:if="${param.error}" style="background: #fee2e2; color: #991b1b; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; font-weight: 500; font-size: 0.9rem;">
+            <i class="fas fa-exclamation-circle"></i> Invalid Username or Password.
+        </div>
+
+        <div th:if="${param.registered}" style="background: #dcfce7; color: #166534; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; font-weight: 500; font-size: 0.9rem;">
+            <i class="fas fa-check-circle"></i> Account created! Please login.
+        </div>
+        
+        <form th:action="@{/login}" method="post">
+            <div style="text-align: left; margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Username</label>
+                <div style="position: relative;">
+                    <i class="far fa-user" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                    <input type="text" name="username" placeholder="Enter username" required 
+                           style="width: 100%; padding: 0.85rem 1rem 0.85rem 2.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe; font-size: 1rem; outline: none; transition: 0.2s;">
+                </div>
+            </div>
+
+            <div style="text-align: left; margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;">Password</label>
+                <div style="position: relative;">
+                    <i class="far fa-lock" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                    <input type="password" name="password" placeholder="Enter password" required 
+                           style="width: 100%; padding: 0.85rem 1rem 0.85rem 2.8rem; border-radius: 10px; border: 1px solid var(--border-color); background: #fcfdfe; font-size: 1rem; outline: none; transition: 0.2s;">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1rem; font-size: 1rem; margin-top: 1rem;">
+                Sign In <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+            </button>
+        </form>
+        
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.8rem;">
+            <p style="color: var(--text-muted); font-size: 0.85rem; font-weight: 500;">
+                Patient? <a th:href="@{/register}" style="color: var(--primary); text-decoration: none; font-weight: 700;">Create Patient Account</a>
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.8rem;">
+                Doctors & Admin: Use your assigned credentials.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

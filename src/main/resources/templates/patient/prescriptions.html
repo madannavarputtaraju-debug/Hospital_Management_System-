@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Prescriptions - CarePoint</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-plus-square fa-lg" style="color: var(--primary);"></i>
+            <h2>CarePoint</h2>
+        </div>
+        <nav>
+            <a th:href="@{/patient/dashboard}"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="#"><i class="fas fa-file-medical"></i> Medical Records</a>
+            <a th:href="@{/patient/prescriptions}" class="active"><i class="fas fa-prescription"></i> Prescriptions</a>
+            <a th:href="@{/patient/profile}"><i class="fas fa-user-circle"></i> Profile Settings</a>
+            <a th:href="@{/logout}" style="margin-top: auto; color: var(--text-muted);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header animate-fade">
+            <div>
+                <h1>My Prescriptions</h1>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Access and download your digital prescriptions.</p>
+            </div>
+        </div>
+
+        <div class="table-container animate-fade">
+            <div style="padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color);">
+                <h3 style="font-size: 1.1rem; font-weight: 600;">Prescription Log</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Doctor</th>
+                        <th>Diagnosis</th>
+                        <th>Medicines</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="pres : ${prescriptions}">
+                        <td th:text="${#temporals.format(pres.date, 'dd MMM yyyy')}">10 May 2026</td>
+                        <td><span style="font-weight: 500;" th:text="${'DOC-' + pres.doctorId}"></span></td>
+                        <td th:text="${pres.diagnosis}">Common Cold</td>
+                        <td th:text="${pres.medicines}">Paracetamol, Vitamin C</td>
+                        <td>
+                            <a th:href="@{/patient/prescriptions/download/{id}(id=${pres.id})}" class="btn btn-secondary" style="padding: 5px 12px; font-size: 0.8rem;">
+                                <i class="fas fa-file-pdf"></i> Download PDF
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${prescriptions.isEmpty()}">
+                        <td colspan="5" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                            No prescriptions found yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
